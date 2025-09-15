@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-Simulation Debrief & Learning Framework</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .description {
+            color: #666;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .storyboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .panel-header {
+            padding: 20px;
+            background: #1a2a6c;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+        
+        .panel-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .panel-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .panel-content {
+            padding: 20px;
+        }
+        
+        .panel-image {
+            height: 180px;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .panel-image-1 { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1542744094-3a31f272c490?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .panel-image-2 { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .panel-image-3 { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1579389083078-4e7018379f7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .panel-image-4 { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1581094288338-231b058b38b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .panel-image-5 { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        .panel-image-6 { background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1543286386-713bdd548da4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'); }
+        
+        .image-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px 15px;
+            font-weight: 600;
+        }
+        
+        .guiding-questions {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .guiding-questions h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        li:before {
+            content: "•";
+            color: #1a2a6c;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .storyboard {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Post-Simulation Debrief & Learning Framework</h1>
+            <p class="subtitle">Sequencing the scenes from a script into storyboard format using panels of images</p>
+            <p class="description">Distribute this handout after the group discussions and final vote to guide the debriefing process and extract maximum learning from the simulation exercise.</p>
+        </header>
+        
+        <div class="storyboard">
+            <!-- Panel 1 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon"><i class="fas fa-play-circle"></i></div>
+                    <div class="panel-title">Setting the Stage</div>
+                </div>
+                <div class="panel-image panel-image-1">
+                    <div class="image-title">The 5 Rs in Action</div>
+                </div>
+                <div class="panel-content">
+                    <p>"The simulation is over. The immediate pressure is off, but the real work—learning from the event—is just beginning. This storyboard will guide our debrief to turn reaction into resilience."</p>
+                </div>
+            </div>
+            
+            <!-- Panel 2 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <div class="panel-title">R1 - Readiness (Our Starting Assumptions)</div>
+                </div>
+                <div class="panel-image panel-image-2">
+                    <div class="image-title">What did we assume was already in place?</div>
+                </div>
+                <div class="panel-content">
+                    <div class="guiding-questions">
+                        <h3>Guiding Questions:</h3>
+                        <ul>
+                            <li>Were manual SOPs readily available and trained?</li>
+                            <li>Were communication trees for IT support up-to-date?</li>
+                            <li>Was the system architecture understood well enough to isolate a component?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 3 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon"><i class="fas fa-tasks"></i></div>
+                    <div class="panel-title">R2 - Response (Our Actions in the Moment)</div>
+                </div>
+                <div class="panel-image panel-image-3">
+                    <div class="image-title">How did we perform under pressure?</div>
+                </div>
+                <div class="panel-content">
+                    <div class="guiding-questions">
+                        <h3>Guiding Questions:</h3>
+                        <ul>
+                            <li><strong>Voting Results Analysis:</strong> Why did [Option C] win? What does that say about our collective intuition?</li>
+                            <li><strong>Team Coordination:</strong> How did your group perform? Was communication clear? Did you assign roles?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 4 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon"><i class="fas fa-sync-alt"></i></div>
+                    <div class="panel-title">R3 - Recovery (The Path Back to Normal)</div>
+                </div>
+                <div class="panel-image panel-image-4">
+                    <div class="image-title">What would we do next to restore service?</div>
+                </div>
+                <div class="panel-content">
+                    <div class="guiding-questions">
+                        <h3>Guiding Questions:</h3>
+                        <ul>
+                            <li>How would we gradually reintegrate Zone 3 after a fix?</li>
+                            <li>How would we clear the backlog of orders?</li>
+                            <li>How would we communicate the "all clear" to stakeholders?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 5 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="panel-title">R4 - Review (Lessons from the Incident)</div>
+                </div>
+                <div class="panel-image panel-image-5">
+                    <div class="image-title">What did we learn today?</div>
+                </div>
+                <div class="panel-content">
+                    <div class="guiding-questions">
+                        <h3>Guiding Questions:</h3>
+                        <ul>
+                            <li>What was the biggest gap in our response plans?</li>
+                            <li>Which option was riskier than we first thought?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 6 -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="panel-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="panel-title">R5 - Resilience (Building a Better Future)</div>
+                </div>
+                <div class="panel-image panel-image-6">
+                    <div class="image-title">How do we prevent this from happening again?</div>
+                </div>
+                <div class="panel-content">
+                    <div class="guiding-questions">
+                        <h3>Guiding Questions:</h3>
+                        <ul>
+                            <li>What changes will we propose? (e.g., More cross-training? Better system diagnostics? Redundant hardware?)</li>
+                            <li>How can we build a culture that values resilience over pure efficiency?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© Aug 2024 | Crisis Response Simulation Framework-Handout</p>
+        </footer>
+    </div>
+</body>
+</html>
